@@ -111,3 +111,19 @@ button
     font-weight: bold;
     margin-top: 10px;
 }
+
+#reset-button
+{
+    background-color: #cc3333;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+#reset-button:hover
+{
+    background-color: #a32828;
+}

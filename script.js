@@ -5,6 +5,7 @@ const foodCalories = document.getElementById("food-calories");
 const foodList = document.getElementById("food-list");
 const totalCalories = document.getElementById("total-calories");
 const formMessage = document.getElementById("form-message");
+const resetButton = document.getElementById("reset-button");
 
 // Goal form elements
 const goalForm = document.getElementById("goal-form");
@@ -271,6 +272,39 @@ function renderFoods()
     updateProgressBar(total);
 }
 
+resetButton.addEventListener("click", function()
+{
+    foods = [];
+
+    calorieGoal = 0;
+
+    localStorage.removeItem("foods");
+
+    localStorage.removeItem("calorieGoal");
+
+    foodList.innerHTML = "";
+
+    totalCalories.textContent = "0";
+
+    dailyGoalDisplay.textContent =
+        "No goal set";
+
+    remainingCaloriesDisplay.textContent =
+        "No goal set";
+
+    remainingMessage.textContent = "";
+
+    progressBar.style.width = "0%";
+
+    progressPercentage.textContent = "0%";
+
+    goalMessage.textContent =
+        "Tracker reset successfully.";
+
+    foodForm.reset();
+
+    goalForm.reset();
+});
 
 // Load saved information when page opens
 renderFoods();
